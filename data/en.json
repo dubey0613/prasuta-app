@@ -1,0 +1,51 @@
+{
+  "appName": "Prasuta",
+  "startScreening": "Start Screening",
+  "browseContent": "Browse Content",
+  "referral": "Referral",
+
+  "screeningTitle": "Screening",
+  "agePlaceholder": "Age",
+  "symptomsPlaceholder": "Symptoms (comma separated)",
+  "seeResult": "See Result",
+
+  "screeningResultTitle": "Screening Result",
+  "scoreLabel": "Score",
+  "message_seek_care": "Please seek care soon.",
+  "message_low_risk": "Low risk — follow general guidance.",
+
+  "contentTitle": "Content",
+  "contentNotFound": "Content not found.",
+
+  "back": "Back",
+
+  "minReadLabel": "min read",
+
+  "referralTitle": "Referral",
+  "referralHeading": "You're Not Alone",
+  "referralSubtitle": "If you need help, professional support is available. Reach out to a trained counsellor or contact emergency services if you are at immediate risk.",
+  "emergencyMessage": "If you are experiencing thoughts of harming yourself or your baby, please seek immediate emergency assistance.",
+  "counsellorTitle": "Counsellor Helpline",
+  "counsellorSubtitle": "Speak to a trained counsellor for professional support.",
+  "whatsappTitle": "WhatsApp Support",
+  "whatsappSubtitle": "Chat with support via WhatsApp for non-urgent guidance.",
+  "emailTitle": "Email Support",
+  "emailSubtitle": "Send a confidential message and we will respond as soon as possible.",
+  "call": "Call",
+  "openWhatsApp": "Open WhatsApp",
+  "sendEmail": "Send Email",
+  "referralDisclaimer": "This screening is not a medical diagnosis. If you or someone is in immediate danger, contact emergency services.",
+  "name": "Name",
+  "phone": "Phone",
+  "referralSubmitted": "Referral submitted",
+  "submit": "Submit"
+  ,
+  "homeSubtitle": "Calm guidance for maternal mental health",
+  "startScreeningSummary": "A short screening to check mood and symptoms.",
+  "learnPostpartum": "Learn About Postpartum Depression",
+  "learnPostpartumSummary": "Understand symptoms, signs, and support options.",
+  "positiveMentalHealth": "Positive Mental Health",
+  "positiveMentalHealthSummary": "Practical tips and exercises to support wellbeing.",
+  "contactProfessional": "Contact Professional",
+  "contactProfessionalSummary": "Find local services and contact information."
+}
