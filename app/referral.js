@@ -2,20 +2,14 @@ import { useLocalSearchParams } from "expo-router";
 import React from "react";
 import { Linking, Pressable, StyleSheet, Text, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
+import EmailIcon from "../components/icons/EmailIcon";
+import PhoneIcon from "../components/icons/PhoneIcon";
+import WhatsAppIcon from "../components/icons/WhatsAppIcon";
 import { useLanguage } from "../context/LanguageContext";
+import { useLocation } from "../context/LocationContext";
 import colors from "../theme/colors";
 import shadows from "../theme/shadows";
 import { radii } from "../theme/spacing";
-import PhoneIcon from '../components/icons/PhoneIcon';
-import WhatsAppIcon from '../components/icons/WhatsAppIcon';
-import EmailIcon from '../components/icons/EmailIcon';
-
-// Contact details — replace with real service numbers/emails as needed
-const CONTACTS = {
-  phone: "+911234567890",
-  whatsapp: "+911234567890",
-  email: "support@prasuta.org",
-};
 
 function ContactCard({ title, subtitle, Icon, onPress, accessibilityLabel }) {
   return (
@@ -23,7 +17,9 @@ function ContactCard({ title, subtitle, Icon, onPress, accessibilityLabel }) {
       <View style={styles.card}>
         <View style={styles.cardContent}>
           <Text style={styles.cardTitle}>{title}</Text>
-          {subtitle ? <Text style={styles.cardSubtitle}>{subtitle}</Text> : null}
+          {subtitle ? (
+            <Text style={styles.cardSubtitle}>{subtitle}</Text>
+          ) : null}
         </View>
         <Pressable
           onPress={onPress}
@@ -31,7 +27,7 @@ function ContactCard({ title, subtitle, Icon, onPress, accessibilityLabel }) {
           style={({ pressed }) => [
             styles.cardButton,
             pressed && styles.cardButtonPressed,
-            shadows.card('low'),
+            shadows.card("low"),
           ]}
         >
           {Icon ? <Icon size={18} color="#fff" /> : null}
@@ -45,22 +41,22 @@ export default function Referral() {
   const { score } = useLocalSearchParams();
   const numericScore = score ? Number(score) : null;
   const { t } = useLanguage();
+  const { contacts } = useLocation();
   const insets = useSafeAreaInsets();
 
   async function handleCall() {
-    const url = `tel:${CONTACTS.phone}`;
+    const url = `tel:${contacts.phone}`;
     Linking.openURL(url).catch(() => null);
   }
 
   async function handleWhatsApp() {
-    // whatsapp direct link
-    const clean = CONTACTS.whatsapp.replace(/[^+0-9]/g, "");
+    const clean = contacts.whatsapp.replace(/[^+0-9]/g, "");
     const url = `https://wa.me/${clean.replace("+", "")}`;
     Linking.openURL(url).catch(() => null);
   }
 
   async function handleEmail() {
-    const url = `mailto:${CONTACTS.email}?subject=${encodeURIComponent("Support request")}`;
+    const url = `mailto:${contacts.email}?subject=${encodeURIComponent(t("supportRequest"))}`;
     Linking.openURL(url).catch(() => null);
   }
 
@@ -84,27 +80,27 @@ export default function Referral() {
 
       <View style={styles.section}>
         <ContactCard
-          title={t('counsellorTitle')}
-          subtitle={t('counsellorSubtitle')}
+          title={t("counsellorTitle")}
+          subtitle={t("counsellorSubtitle")}
           Icon={PhoneIcon}
           onPress={handleCall}
-          accessibilityLabel={t('call')}
+          accessibilityLabel={t("call")}
         />
 
         <ContactCard
-          title={t('whatsappTitle')}
-          subtitle={t('whatsappSubtitle')}
+          title={t("whatsappTitle")}
+          subtitle={t("whatsappSubtitle")}
           Icon={WhatsAppIcon}
           onPress={handleWhatsApp}
-          accessibilityLabel={t('openWhatsApp')}
+          accessibilityLabel={t("openWhatsApp")}
         />
 
         <ContactCard
-          title={t('emailTitle')}
-          subtitle={t('emailSubtitle')}
+          title={t("emailTitle")}
+          subtitle={t("emailSubtitle")}
           Icon={EmailIcon}
           onPress={handleEmail}
-          accessibilityLabel={t('sendEmail')}
+          accessibilityLabel={t("sendEmail")}
         />
       </View>
 

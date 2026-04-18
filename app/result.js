@@ -2,19 +2,19 @@ import AsyncStorage from "@react-native-async-storage/async-storage";
 import { useSearchParams as _useSearchParams, useRouter } from "expo-router";
 import React, { useEffect, useMemo, useState } from "react";
 import { SafeAreaView, StyleSheet, Text, View } from "react-native";
-import { useLanguage } from '../context/LanguageContext';
+import { useSafeAreaInsets } from "react-native-safe-area-context";
 import PrimaryButton from "../components/PrimaryButton";
 import SecondaryButton from "../components/SecondaryButton";
+import { useLanguage } from "../context/LanguageContext";
 import colors from "../theme/colors";
 import spacing, { radii } from "../theme/spacing";
-import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import typography from '../theme/typography';
+import typography from "../theme/typography";
 
 export default function Result() {
   const router = useRouter();
   const [numeric, setNumeric] = useState(0);
   const insets = useSafeAreaInsets();
-  const { t } = useLanguage ? useLanguage() : { t: (k)=>k };
+  const { t } = useLanguage ? useLanguage() : { t: (k) => k };
 
   useEffect(() => {
     let mounted = true;
@@ -49,25 +49,24 @@ export default function Result() {
   const { category, accent, recommendation } = useMemo(() => {
     if (numeric >= 13) {
       return {
-        category: "High Risk",
+        category: t("highRisk"),
         accent: colors.danger,
-        recommendation: "Please seek professional help as soon as possible.",
+        recommendation: t("highRiskMsg"),
       };
     }
     if (numeric >= 10) {
       return {
-        category: "Moderate Risk",
+        category: t("moderateRisk"),
         accent: colors.warning,
-        recommendation: "Consider reaching out to a clinician or counsellor.",
+        recommendation: t("moderateRiskMsg"),
       };
     }
     return {
-      category: "Low Risk",
+      category: t("lowRisk"),
       accent: colors.success,
-      recommendation:
-        "Your score is in the low range — keep monitoring and self-care.",
+      recommendation: t("lowRiskMsg"),
     };
-  }, [numeric]);
+  }, [numeric, t]);
 
   async function handleContact() {
     router.push("/referral");
@@ -84,9 +83,18 @@ export default function Result() {
 
   return (
     <SafeAreaView style={styles.safe}>
-      <View style={[styles.container, { paddingTop: Math.max(insets.top, spacing.container) }]}>
+      <View
+        style={[
+          styles.container,
+          { paddingTop: Math.max(insets.top, spacing.container) },
+        ]}
+      >
         <View style={styles.center}>
-          <Text style={[styles.title, { fontSize: typography.fontSizes.small }]}>{t ? t('scoreLabel') : 'Your Score'}</Text>
+          <Text
+            style={[styles.title, { fontSize: typography.fontSizes.small }]}
+          >
+            {t ? t("yourScore") : "Your Score"}
+          </Text>
           <View style={[styles.scoreWrap, { borderColor: accent }]}>
             <Text style={[styles.score, { color: accent }]}>{numeric}</Text>
           </View>
@@ -96,9 +104,12 @@ export default function Result() {
         </View>
 
         <View style={styles.actions}>
-          <PrimaryButton label="Contact professional" onPress={handleContact} />
+          <PrimaryButton
+            label={t("contactProfessional")}
+            onPress={handleContact}
+          />
           <View style={{ height: spacing.sm }} />
-          <SecondaryButton label="Retake test" onPress={handleRetake} />
+          <SecondaryButton label={t("retakeTest")} onPress={handleRetake} />
         </View>
       </View>
     </SafeAreaView>
@@ -126,7 +137,7 @@ const styles = StyleSheet.create({
     minWidth: 140,
     alignItems: "center",
     justifyContent: "center",
-    backgroundColor: "rgba(255,255,255,0.02)",
+    backgroundColor: "rgba(212,87,122,0.04)",
   },
   score: { fontSize: 48, fontWeight: "900" },
   category: { marginTop: spacing.md, fontSize: 18, fontWeight: "800" },

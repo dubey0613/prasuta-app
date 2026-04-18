@@ -1,5 +1,5 @@
-import React from 'react';
-import { View, Text, StyleSheet } from 'react-native';
+import React from "react";
+import { StyleSheet, Text, View } from "react-native";
 
 export default function Header({ title }) {
   return (
@@ -10,6 +10,11 @@ export default function Header({ title }) {
 }
 
 const styles = StyleSheet.create({
-  container: { padding: 12, borderBottomWidth: 1, borderColor: '#eee', backgroundColor: '#fff' },
-  title: { fontSize: 18, fontWeight: '700' },
+  container: {
+    padding: 12,
+    borderBottomWidth: 1,
+    borderColor: "#eee",
+    backgroundColor: "#fff",
+  },
+  title: { fontSize: 18, fontWeight: "700" },
 });

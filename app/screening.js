@@ -2,27 +2,26 @@ import AsyncStorage from "@react-native-async-storage/async-storage";
 import { useRouter } from "expo-router";
 import React, { useEffect, useMemo, useState } from "react";
 import {
+  Platform,
   Pressable,
   SafeAreaView,
+  ScrollView,
   StyleSheet,
   Text,
   View,
-  ScrollView,
-  StatusBar,
-  Platform,
 } from "react-native";
+import { useSafeAreaInsets } from "react-native-safe-area-context";
 import PrimaryButton from "../components/PrimaryButton";
 import { useLanguage } from "../context/LanguageContext";
 import questions from "../data/questions";
 import colors from "../theme/colors";
 import shadows from "../theme/shadows";
 import spacing, { radii } from "../theme/spacing";
-import typography from '../theme/typography';
-import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import typography from "../theme/typography";
 
 export default function Screening() {
   const router = useRouter();
-  const { language } = useLanguage();
+  const { language, t } = useLanguage();
   const insets = useSafeAreaInsets();
 
   const [index, setIndex] = useState(0);
@@ -70,20 +69,38 @@ export default function Screening() {
 
   return (
     <SafeAreaView style={styles.safe}>
-      <View style={[styles.container, { paddingTop: spacing.container + Math.max(insets.top, 12) }]}>
+      <View
+        style={[
+          styles.container,
+          { paddingTop: spacing.container + Math.max(insets.top, 12) },
+        ]}
+      >
         <View style={styles.header}>
           <Text style={styles.progressLabel}>
-            Question {index + 1} of {totalQuestions}
+            {t("questionOf")
+              .replace("{current}", index + 1)
+              .replace("{total}", totalQuestions)}
           </Text>
           <View style={styles.progressBarBg}>
             <View style={[styles.progressBarFill, { width: `${progress}%` }]} />
           </View>
         </View>
 
-        <ScrollView contentContainerStyle={styles.scrollContent} showsVerticalScrollIndicator={false}>
+        <ScrollView
+          contentContainerStyle={styles.scrollContent}
+          showsVerticalScrollIndicator={false}
+        >
           <View style={styles.questionWrap}>
-            <Text style={[styles.questionText, { fontSize: typography.fontSizes.h2, lineHeight: typography.lineHeights.h2 }]}>
-              {language === "kn" ? current.question_kn : current.question_en}
+            <Text
+              style={[
+                styles.questionText,
+                {
+                  fontSize: typography.fontSizes.h2,
+                  lineHeight: typography.lineHeights.h2,
+                },
+              ]}
+            >
+              {current[`question_${language}`] || current.question_en}
             </Text>
           </View>
 
@@ -91,7 +108,7 @@ export default function Screening() {
             {current.options.map((item, optIdx) => (
               <OptionCard
                 key={optIdx}
-                label={language === "kn" ? item.label_kn : item.label_en}
+                label={item[`label_${language}`] || item.label_en}
                 selected={selected === optIdx}
                 onPress={() => handleSelectOption(optIdx)}
               />
@@ -101,7 +118,7 @@ export default function Screening() {
 
         <View style={styles.footer}>
           <PrimaryButton
-            label={index + 1 === totalQuestions ? "Finish" : "Next"}
+            label={index + 1 === totalQuestions ? t("finish") : t("next")}
             onPress={handleNext}
             style={styles.nextBtn}
             disabled={selected == null}
@@ -141,10 +158,14 @@ const styles = StyleSheet.create({
     justifyContent: "space-between",
   },
   header: { marginTop: spacing.xl, marginBottom: spacing.sm },
-  progressLabel: { color: colors.textSecondary, fontSize: typography.fontSizes.small, marginBottom: 8 },
+  progressLabel: {
+    color: colors.textSecondary,
+    fontSize: typography.fontSizes.small,
+    marginBottom: 8,
+  },
   progressBarBg: {
     height: 6,
-    backgroundColor: "rgba(255,255,255,0.04)",
+    backgroundColor: "rgba(212,87,122,0.06)",
     borderRadius: 6,
     overflow: "hidden",
   },
@@ -167,12 +188,23 @@ const styles = StyleSheet.create({
     borderColor: "transparent",
   },
   optionSelected: {
-    backgroundColor: "rgba(108,99,255,0.16)",
+    backgroundColor: "rgba(212,87,122,0.10)",
     borderColor: colors.primary,
   },
   optionPressed: { opacity: 0.94 },
-  optionLabel: { color: colors.textPrimary, fontSize: typography.fontSizes.body, fontWeight: "700" },
+  optionLabel: {
+    color: colors.textPrimary,
+    fontSize: typography.fontSizes.body,
+    fontWeight: "700",
+  },
   optionLabelSelected: { color: colors.textPrimary },
-  footer: { paddingVertical: spacing.md, backgroundColor: "transparent", position: 'absolute', left: spacing.container, right: spacing.container, bottom: Platform.OS === 'android' ? 24 : 32 },
+  footer: {
+    paddingVertical: spacing.md,
+    backgroundColor: "transparent",
+    position: "absolute",
+    left: spacing.container,
+    right: spacing.container,
+    bottom: Platform.OS === "android" ? 24 : 32,
+  },
   nextBtn: { width: "100%" },
 });

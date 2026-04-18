@@ -1,5 +1,8 @@
-import { Link } from 'expo-router';
-import { openBrowserAsync, WebBrowserPresentationStyle } from 'expo-web-browser';
+import { Link } from "expo-router";
+import {
+  openBrowserAsync,
+  WebBrowserPresentationStyle,
+} from "expo-web-browser";
 
 export function ExternalLink({ href, ...rest }) {
   return (
@@ -8,7 +11,7 @@ export function ExternalLink({ href, ...rest }) {
       {...rest}
       href={href}
       onPress={async (event) => {
-        if (process.env.EXPO_OS !== 'web') {
+        if (process.env.EXPO_OS !== "web") {
           event.preventDefault();
           await openBrowserAsync(href, {
             presentationStyle: WebBrowserPresentationStyle.AUTOMATIC,

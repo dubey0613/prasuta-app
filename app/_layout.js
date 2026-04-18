@@ -1,31 +1,41 @@
-import React, { useEffect, useState } from 'react';
-import { Stack } from 'expo-router';
-import { DarkTheme, DefaultTheme, ThemeProvider } from '@react-navigation/native';
-import { StatusBar } from 'expo-status-bar';
-import 'react-native-reanimated';
-import AsyncStorage from '@react-native-async-storage/async-storage';
+import AsyncStorage from "@react-native-async-storage/async-storage";
+import { DefaultTheme, ThemeProvider } from "@react-navigation/native";
+import { Stack } from "expo-router";
+import { StatusBar } from "expo-status-bar";
+import React, { useEffect, useState } from "react";
+import "react-native-reanimated";
 
-import { LanguageProvider } from '../context/LanguageContext';
-import { useColorScheme } from '@/hooks/use-color-scheme';
-import Splash from '@/components/Splash';
-import { useRouter } from 'expo-router';
+import Splash from "@/components/Splash";
+import { useRouter } from "expo-router";
+import { LanguageProvider } from "../context/LanguageContext";
+import { LocationProvider } from "../context/LocationContext";
+
+const PrasutaTheme = {
+  ...DefaultTheme,
+  colors: {
+    ...DefaultTheme.colors,
+    primary: "#D4577A",
+    background: "#FFF5F7",
+    card: "#FFFFFF",
+    text: "#2D1F2D",
+    border: "rgba(180,120,140,0.12)",
+  },
+};
 
 export default function RootLayout() {
-  const colorScheme = useColorScheme();
   const router = useRouter();
   const [checking, setChecking] = useState(true);
 
   useEffect(() => {
-    // Ensure onboarding runs first if user data missing
     async function checkOnboarding() {
       try {
-        const name = await AsyncStorage.getItem('userName');
-        const age = await AsyncStorage.getItem('userAge');
+        const name = await AsyncStorage.getItem("userName");
+        const age = await AsyncStorage.getItem("userAge");
         if (!name || !age) {
-          router.replace('/onboarding');
+          router.replace("/onboarding");
         }
       } catch (e) {
-        console.warn('Error checking onboarding', e);
+        console.warn("Error checking onboarding", e);
       } finally {
         setChecking(false);
       }
@@ -35,11 +45,13 @@ export default function RootLayout() {
 
   return (
     <LanguageProvider>
-      <ThemeProvider value={colorScheme === 'dark' ? DarkTheme : DefaultTheme}>
-        <Splash />
-        <Stack screenOptions={{ headerShown: false }} />
-        <StatusBar style="auto" />
-      </ThemeProvider>
+      <LocationProvider>
+        <ThemeProvider value={PrasutaTheme}>
+          <Splash />
+          <Stack screenOptions={{ headerShown: false }} />
+          <StatusBar style="dark" />
+        </ThemeProvider>
+      </LocationProvider>
     </LanguageProvider>
   );
 }

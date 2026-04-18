@@ -1,3 +1,3 @@
-import { IconSymbol } from './icon-symbol';
+import { IconSymbol } from "./icon-symbol";
 
 export default IconSymbol;
