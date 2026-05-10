@@ -1,16 +1,15 @@
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import React, {
-  createContext,
-  useCallback,
-  useContext,
-  useEffect,
-  useState,
+    createContext,
+    useCallback,
+    useContext,
+    useEffect,
+    useState,
 } from "react";
 import en from "../data/en.json";
 import kn from "../data/kn.json";
-import te from "../data/te.json";
 
-const resources = { en, kn, te };
+const resources = { en, kn };
 
 const LanguageContext = createContext({
   language: "en",

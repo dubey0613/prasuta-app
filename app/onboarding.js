@@ -13,7 +13,6 @@ import PremiumInput from "../components/PremiumInput";
 import { useLanguage } from "../context/LanguageContext";
 import en from "../data/en.json";
 import kn from "../data/kn.json";
-import te from "../data/te.json";
 import colors from "../theme/colors";
 import spacing, { radii } from "../theme/spacing";
 
@@ -27,7 +26,7 @@ export default function Onboarding() {
   const [age, setAge] = useState("");
   const [loading, setLoading] = useState(false);
 
-  const localResources = { en, kn, te };
+  const localResources = { en, kn };
   const lt = (key) => localResources[language]?.[key] ?? en[key] ?? key;
 
   const canContinueName = name.trim().length > 1;
@@ -103,25 +102,6 @@ export default function Onboarding() {
                     ]}
                   >
                     ಕನ್ನಡ
-                  </Text>
-                </Pressable>
-                <Pressable
-                  onPress={() => {
-                    setLang("te");
-                    setStep(2);
-                  }}
-                  style={[
-                    styles.langPill,
-                    language === "te" && styles.langPillActive,
-                  ]}
-                >
-                  <Text
-                    style={[
-                      styles.langText,
-                      language === "te" && styles.langTextActive,
-                    ]}
-                  >
-                    తెలుగు
                   </Text>
                 </Pressable>
               </View>

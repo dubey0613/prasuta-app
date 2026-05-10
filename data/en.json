@@ -73,11 +73,12 @@
 
   "yourScore": "Your Score",
   "highRisk": "High Risk",
-  "highRiskMsg": "Please seek professional help as soon as possible.",
+  "highRiskMsg": "A score of 13 or more suggests you may need further assessment. Please seek professional help as soon as possible.",
   "moderateRisk": "Moderate Risk",
-  "moderateRiskMsg": "Consider reaching out to a clinician or counsellor.",
+  "moderateRiskMsg": "A score of 10 or more may indicate possible depression. Consider reaching out to a clinician or counsellor.",
   "lowRisk": "Low Risk",
   "lowRiskMsg": "Your score is in the low range — keep monitoring and self-care.",
+  "urgentItem10Msg": "Because you reported thoughts of self-harm on item 10, seek urgent professional or emergency support immediately.",
   "retakeTest": "Retake test",
 
   "language": "Language",
@@ -97,5 +98,6 @@
   "detectingLocation": "Detecting location…",
   "autoDetected": "Auto-detected",
   "tapToChange": "Tap to change",
-  "notSet": "Not set"
+  "notSet": "Not set",
+  "screeningIntro": "As you are pregnant or have recently had a baby, we would like to know how you are feeling. Please check the answer that comes closest to how you have felt in the past 7 days, not just how you feel today. Please complete all questions in the same way. This tool is for screening only and does not make a diagnosis."
 }

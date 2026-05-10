@@ -53,8 +53,10 @@ export default function Screening() {
 
     // finished: calculate total score, store, navigate
     const total = nextAnswers.reduce((s, v) => s + v, 0);
+    const item10Score = nextAnswers[9] ?? 0;
     try {
       await AsyncStorage.setItem("lastScore", String(total));
+      await AsyncStorage.setItem("lastItem10Score", String(item10Score));
     } catch (e) {
       console.warn("Failed to save score", e);
     }
@@ -90,6 +92,12 @@ export default function Screening() {
           contentContainerStyle={styles.scrollContent}
           showsVerticalScrollIndicator={false}
         >
+          {index === 0 ? (
+            <View style={styles.introCard}>
+              <Text style={styles.introText}>{t("screeningIntro")}</Text>
+            </View>
+          ) : null}
+
           <View style={styles.questionWrap}>
             <Text
               style={[
@@ -173,6 +181,21 @@ const styles = StyleSheet.create({
     height: 6,
     backgroundColor: colors.primary,
     borderRadius: 6,
+  },
+  introCard: {
+    backgroundColor: colors.card,
+    borderRadius: radii.medium,
+    paddingVertical: 14,
+    paddingHorizontal: 16,
+    marginTop: spacing.sm,
+    marginBottom: spacing.md,
+    borderWidth: 1,
+    borderColor: colors.border,
+  },
+  introText: {
+    color: colors.textSecondary,
+    fontSize: typography.fontSizes.small,
+    lineHeight: 20,
   },
   questionWrap: { marginTop: spacing.md, marginBottom: spacing.md },
   questionText: { color: colors.textPrimary, fontWeight: "800" },

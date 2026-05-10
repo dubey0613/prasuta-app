@@ -13,6 +13,7 @@ import typography from "../theme/typography";
 export default function Result() {
   const router = useRouter();
   const [numeric, setNumeric] = useState(0);
+  const [item10Score, setItem10Score] = useState(0);
   const insets = useSafeAreaInsets();
   const { t } = useLanguage ? useLanguage() : { t: (k) => k };
 
@@ -37,8 +38,18 @@ export default function Result() {
         }
       }
 
+      let item10;
+      try {
+        item10 = await AsyncStorage.getItem("lastItem10Score");
+      } catch (e) {
+        item10 = undefined;
+      }
+
       const num = Number(s ?? 0);
-      if (mounted) setNumeric(num);
+      if (mounted) {
+        setNumeric(num);
+        setItem10Score(Number(item10 ?? 0));
+      }
     }
     loadScore();
     return () => {
@@ -47,6 +58,13 @@ export default function Result() {
   }, []);
 
   const { category, accent, recommendation } = useMemo(() => {
+    if (item10Score > 0) {
+      return {
+        category: t("highRisk"),
+        accent: colors.danger,
+        recommendation: t("urgentItem10Msg"),
+      };
+    }
     if (numeric >= 13) {
       return {
         category: t("highRisk"),
@@ -66,7 +84,7 @@ export default function Result() {
       accent: colors.success,
       recommendation: t("lowRiskMsg"),
     };
-  }, [numeric, t]);
+  }, [item10Score, numeric, t]);
 
   async function handleContact() {
     router.push("/referral");
@@ -74,9 +92,9 @@ export default function Result() {
 
   async function handleRetake() {
     try {
-      await AsyncStorage.removeItem("lastScore");
+      await AsyncStorage.multiRemove(["lastScore", "lastItem10Score"]);
     } catch (e) {
-      console.warn("Failed clearing lastScore", e);
+      console.warn("Failed clearing stored screening data", e);
     }
     router.replace("/screening");
   }

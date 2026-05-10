@@ -123,22 +123,6 @@ export default function Settings() {
               ಕನ್ನಡ
             </Text>
           </Pressable>
-          <Pressable
-            onPress={() => handleLanguageChange("te")}
-            style={[
-              styles.langPill,
-              language === "te" && styles.langPillActive,
-            ]}
-          >
-            <Text
-              style={[
-                styles.langText,
-                language === "te" && styles.langTextActive,
-              ]}
-            >
-              తెలుగు
-            </Text>
-          </Pressable>
         </View>
       </View>
 
